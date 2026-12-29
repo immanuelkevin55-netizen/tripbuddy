@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/dm-sans';
+
+@theme inline {
+  --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --color-paper: #f6f4ef;
+  --color-card: #ffffff;
+  --color-ink: #1c2321;
+  --color-muted: #66716c;
+  --color-line: #e7e3da;
+  --color-wash: #efece4;
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-deep: var(--accent-deep);
+  --color-good: #2c7350;
+  --color-good-soft: #e3f1e8;
+  --color-warn: #8f6410;
+  --color-warn-soft: #f8efd6;
+  --color-bad: #a13e2e;
+  --color-bad-soft: #f8e4df;
+  --color-info: #2d5c87;
+  --color-info-soft: #e3edf6;
+  --shadow-card: 0 1px 2px rgb(28 35 33 / 0.04), 0 8px 24px -12px rgb(28 35 33 / 0.12);
+  --radius-card: 1.25rem;
+}
+
+/* Default Trip Buddy theme + destination accents. Only the accent hue changes; type, layout and components never do. */
+:root, [data-theme='neutral'] { --accent: #2c5a5e; --accent-soft: #e3eded; --accent-deep: #1d3f42; --sky-a: #dfe9e6; --sky-b: #f3efe4; --hill-a: #9fb9b3; --hill-b: #5f8a86; --hill-c: #2c5a5e; }
+[data-theme='hill'] { --accent: #2d6a4c; --accent-soft: #e2efe7; --accent-deep: #1e4a35; --sky-a: #dde9e3; --sky-b: #f2efe6; --hill-a: #a9c4b3; --hill-b: #6a9a7e; --hill-c: #2d6a4c; }
+[data-theme='beach'] { --accent: #1e6c86; --accent-soft: #e1eff4; --accent-deep: #154c5f; --sky-a: #d7ebf1; --sky-b: #f6eedb; --hill-a: #9ccadb; --hill-b: #4f9bb5; --hill-c: #1e6c86; }
+[data-theme='adventure'] { --accent: #b05428; --accent-soft: #f6e8de; --accent-deep: #3a3532; --sky-a: #f3dfcf; --sky-b: #f4efe6; --hill-a: #d9a27f; --hill-b: #b05428; --hill-c: #3a3532; }
+[data-theme='city'] { --accent: #53587a; --accent-soft: #e9eaf2; --accent-deep: #3a3e58; --sky-a: #e2e3ee; --sky-b: #f2efe9; --hill-a: #b3b6cc; --hill-b: #7d82a3; --hill-c: #53587a; }
+
+html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, .display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.015em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.num { font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .input { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15; }
+  .label { @apply mb-1.5 block text-[13px] font-medium text-ink/80; }
+  .chip { @apply inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-1.5 text-sm text-ink/80 transition hover:border-accent/50; }
+  .chip:has(input:checked) { @apply border-accent bg-accent-soft font-medium text-accent-deep; }
+  .chip input { @apply sr-only; }
+  .table-clean th { @apply border-b border-line px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted; }
+  .table-clean td { @apply border-b border-line/70 px-3 py-2.5 align-top; }
+  .table-clean tr:last-child td { @apply border-b-0; }
+}
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
